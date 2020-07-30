@@ -95,10 +95,10 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
 ## RPI : Broadcaster Software
 
-### Language: Golang
-### Libraries: Pion WebRTC, GStreamer, GPIO (for GPIO Operations on PI)
-### Secruity: SSL/TLS, DTLS
-### Protocol: Https, MQTT, WebSocket
+- Language: `Golang`
+- Libraries: `Pion WebRTC, GStreamer, GPIO (for GPIO Operations on PI)`
+- Secruity: `SSL/TLS, DTLS`
+- Protocol: `Https, MQTT, WebSocket`
 
 
 ![System Architecture](https://github.com/feelpatel/document/blob/master/CAS.jpg)
