@@ -100,4 +100,27 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 - Purpler Arrow -> MQTT Connection over Https/TLS
 
 
+### Task Implementation on CASE - P2
+
+1. Back Office/Admin : Backend to Implement Functionalities
+
+- Implement MQTT Service with AWS for Callbox Monitoring and Provisioning, Pub/Sub Channels.
+- Implement Janus's API for Admin,Monitoring, Event Handling
+
+2. Raspberry PI: CallBox
+
+- Implement MQTT Service to Connect/Discover CASE System and Attach to it.
+- Implement Business Logic based on CallBox Features for P2 (To be Discussed).
+- Get Provisioning Profiles, Certificates, Credentials and Service Endpoints from Back-end.
+- Create ISO file for ArchLinux-ARM64 OS.
+- Benchmark Performance for CPU, GPU, Power Consumption and Optimize Service Software.
+
+3. Browser Client: JavaScript FrontEnd
+- Implement Publish/Subscribe - Janus Video Room Plugin
+
+4. Janus Media Server
+- Implement and Configure Janus for CASE Answer System Business Logic.
+- Recording for Live Rooms, Storage to AWS S3 Bucket.
+- Create Multi Node, Multi Region Network
+- Program AWS Based Auto Deploy/Destroy Script for Backoffice Operation or Automated Operation.
 
