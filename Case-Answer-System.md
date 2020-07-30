@@ -34,12 +34,38 @@ Admin/Monitor API that can be used to ask Janus for more specific information re
 
 4) Event Handlers
 
+session related events (e.g., session created/destroyed, etc.);
+handle related events (e.g., handle attached/detached, etc.);
+WebRTC related events (e.g., PeerConnection up/down, ICE updates, DTLS updates, etc.);
+media related events (e.g., media started/stopped flowing, stats on packets/bytes, etc.);
+
+[More Detail Click Here](https://janus.conf.meetecho.com/docs/eventhandlers.html)
+
+5) Videroom Plugin 
+
+This is a plugin implementing a videoconferencing SFU (Selective Forwarding Unit) for Janus, that is an audio/video router. This means that the plugin implements a virtual conferencing room peers can join and leave at any time. This room is based on a Publish/Subscribe pattern. Each peer can publish his/her own live audio/video feeds: this feed becomes an available stream in the room the other participants can attach to. This means that this plugin allows the realization of several different scenarios, ranging from a simple webinar (one speaker, several watchers) to a fully meshed video conference (each peer sending and receiving to and from all the others).
+
+[More Detail Click Here](https://janus.conf.meetecho.com/docs/videoroom.html)
+
+Janus
+- the core implements the webrtc stack - ICE,
+- plugins expose over the different transports - WebSockets, RabbitMQ, MQTT,
+
+TURN
+RTCPeerConnection tries to set up direct communication between peers over UDP. If that fails, RTCPeerConnection resorts to TCP. If that fails, TURN servers can be used as a fallback, relaying data between endpoints.
+TURN is used to relay audio/video/data streaming between peers, not signaling data!
+TURN servers have public addresses, so they can be contacted by peers even if the peers are behind firewalls or proxies. TURN servers have a conceptually simple task — to relay a stream — but, unlike STUN servers, they inherently consume a lot of bandwidth. In other words, TURN servers need to be beefier.
+![turn](https://i.ibb.co/2ZjvSc2/turn.png)
+
+***
 
 # Pion Golang Webrtc Library - RPI 
 - The Modern Stack for Web Real-Time Communication.
 - Pion is fast! With quick build times and Pion works almost everywhere to Mobile, Desktop, Servers, and WASM all with one codebase.
 
 ![RPI](https://webrtc.ventures/wp-content/uploads/2019/08/Screen-Shot-2019-08-12-at-9.35.50-AM-600x231.png)
+
+***
 
 #Kinesis Video Streams WebRTC
 
