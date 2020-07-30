@@ -14,7 +14,7 @@ Application Structure
 1) RESTful, WebSockets, RabbitMQ, MQTT, Nanomsg and UnixSockets API
    
 WebSockets Interface
-   
+   ![ev](https://i.ibb.co/C1wm5WD/scaling-webrtc.jpg)
 WebSockets provide a more efficient means for implementing bidirectional communication. This is especially useful if you're wrapping the Janus API on your servers, as it allows you to avoid all the noise and overhead introduced by several concurrent HTTP transactions and long polls by relying on what may be seen as a single "control channel".
 
 [More Detail Click Here](https://janus.conf.meetecho.com/docs/rest.html#WS)
@@ -41,7 +41,10 @@ media related events (e.g., media started/stopped flowing, stats on packets/byte
 
 [More Detail Click Here](https://janus.conf.meetecho.com/docs/eventhandlers.html)
 
+
 5) Videroom Plugin 
+
+![video room](https://image.slidesharecdn.com/rtc2019-janus-workshop-191028095144/95/janus-workshop-rtc2019-beijing-74-638.jpg?cb=1572256479)
 
 This is a plugin implementing a videoconferencing SFU (Selective Forwarding Unit) for Janus, that is an audio/video router. This means that the plugin implements a virtual conferencing room peers can join and leave at any time. This room is based on a Publish/Subscribe pattern. Each peer can publish his/her own live audio/video feeds: this feed becomes an available stream in the room the other participants can attach to. This means that this plugin allows the realization of several different scenarios, ranging from a simple webinar (one speaker, several watchers) to a fully meshed video conference (each peer sending and receiving to and from all the others).
 
