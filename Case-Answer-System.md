@@ -4,7 +4,7 @@
 
 Application Structure 
 
-![cas](https://i.ibb.co/8sz4Vxv/CAS.png)
+![cas](https://i.ibb.co/0CMgFgV/CAS-1.png)
 
 # What we are using
 - Janus
