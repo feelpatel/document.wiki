@@ -95,4 +95,9 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
 ![System Architecture](https://github.com/feelpatel/document/blob/master/CAS.jpg)
 
+- RED Arrow -> WebRTC Connection over Websocket, DTLS Security for RTC Channel
+- Blue Arrow -> Https Connections over SSL/TLS
+- Purpler Arrow -> MQTT Connection over Https/TLS
+
+
 
