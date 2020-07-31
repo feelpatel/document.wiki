@@ -1,15 +1,6 @@
 # CASE ANSWER SYSTEM
 
 
-## AWS Kinesis - WebRTC Approach
-
-With Amazon Kinesis Video System, we can build WebRtc realtime Video Communication with Peer-to-Peer RTP Streams. CASE Answer System's Approach to use Case Call Box Perr-to-Peer WebRtc was wrong. Since AWS Kinesis only offer Singlling and TURN Service, which has limitation on Call Box's Business Logic and Use Case.
-
-Peer-to-peer communication for WebRTC assumes a direct exchange of media content between two browsers. Unfortunately, the purely direct exchange may not always be possible, as a browser may be located behind a symmetric Network Address Translator (NAT). NATs force WebRTC applications to use TURN servers located in the public Internet for forwarding of media data between browsers.
-
-![AWS Kinesis](https://github.com/feelpatel/document/blob/master/Snip20200730_5.png)
-
-
 ## Janus WebRTC Media Server - Mesh Network of WebRTC Media Server Approach
 
 Janus is a WebRTC Server developed by Meetecho conceived to be a general purpose one. Any specific feature/application is provided by server side plugins, that browsers can then contact via Janus to take advantage of the functionality they provide. 
