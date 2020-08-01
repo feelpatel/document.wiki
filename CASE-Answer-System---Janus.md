@@ -80,6 +80,12 @@ In a VideoRoom, subscribers are NOT participants, but simply handles that will b
 
 Janus supports recordings of WebRTC sessions out of the box, assuming plugins take advantage of the feature. Specifically, recording as a functionality is implemented in the Janus core, specifically using the janus_recorder structure and the related methods. When enabled, media streams are recorded to a custom format (that we introduce below): as such, it's then up to individual plugins to expose ways for users to configure/start/stop recordings, and using the core functionality to actually implementing the recording part. At the time of writing, most plugins do implement it.
 
+### Reference Link
+- WebSockets Interface (https://janus.conf.meetecho.com/docs/rest.html#WS)
+- Authenticating the Janus API (https://janus.conf.meetecho.com/docs/auth.html)
+- Admin/Monitor API (https://janus.conf.meetecho.com/docs/admin.html)
+- Event Handlers Documentation (https://janus.conf.meetecho.com/docs/eventhandlers.html)
+- VideoRoom Plugin Documentation (https://janus.conf.meetecho.com/docs/videoroom.html)
 
 ## Case Answer System : System Architecture 
 
