@@ -141,7 +141,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
 	`<script type="text/javascript" src="janus.js" ></script>`
 
-2. Init Janus object
+2. initialize Janus object
 
 	The core of the JavaScript API is the Janus object. This object needs to be initialized the first time it is used in a page. This can be done using the static init method of the object, which accepts the following options:
 
@@ -176,10 +176,10 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 	destroyed: the session was destroyed and can't be used any more.
 
 	`janus = new Janus({
-			server: 'wss://yourserver:8088/janus',
+			server: 'websocker_server_url',
 			iceServers: [
 				{
-					url: your_trun_stun,
+					url: turn_server,
 					username: "username",
 					credential: "password"
 				}
@@ -245,13 +245,11 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
 	`{
 	        "request" : "create",
-	        "room" : <unique numeric ID, optional, chosen by plugin if missing>,
-	        "permanent" : <true|false, whether the room should be saved in the config file, default=false>,
-	        "description" : "<pretty name of the room, optional>",
-	        "secret" : "<password required to edit/destroy the room, optional>",
-	        "pin" : "<password required to join the room, optional>",
-	        "is_private" : <true|false, whether the room should appear in a list request>,
-	        "allowed" : [ array of string tokens users can use to join this room, optional],
+	        "room" : system_random_id_of_call_box,
+	        "permanent" : false,
+	        "description" : "description of channel name",
+	        "pin" : system_random_id,
+	        "is_private" : false
 	}`
 
 6. create Publisher
@@ -263,10 +261,10 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 	  sfu.send({
 	   message: {
 	    "request": "join",
-	    "room": room,
+	    "room": system_random_id_of_call_box,
 	    "ptype": "publisher",
-	    "id" : publisherId,
-	    "display":"newRoom"
+	    "id" : call_box_id,
+	    "display":"call_box_name"
 	   }
 	  });
 	}`
@@ -298,7 +296,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
  
 	in a VideoRoom, subscribers are NOT participants, but simply handles that will be used exclusively to receive media from a specific publisher in the room.
 
-	 `var  listen = { "request":  "join", "room":  room, "ptype":  "subscriber", "feed":  publisherId };
+	 `var  listen = { "request":  "join", "room":  system_random_id_of_call_box, "ptype":  "subscriber", "feed":  call_box_id };
 	remoteFeed.send({"message":  listen});`
 
 10. create Answer 
@@ -309,7 +307,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
     	    jsep:  jsep,
     	    media: { audioSend:  false, videoSend:  false },
     	    success:  function(jsep) {
-    		    var  body = { "request":  "start", "room":  room };
+    		    var  body = { "request":  "start", "room":  system_random_id_of_call_box };
     		    remoteFeed.send({"message":  body, "jsep":  jsep});
     	    },
         error:  janusError
@@ -319,7 +317,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
       start allows you to start receiving media from a publisher.
 
-      ` var  body = { "request":  "start", "room":  room };
+      ` var  body = { "request":  "start", "room":  system_random_id_of_call_box };
       remoteFeed.send({"message":  body, "jsep":  jsep});`
       
 12. unpublish and leave
