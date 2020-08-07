@@ -151,9 +151,9 @@ false: disable all debuggers
 callback: a user provided function that is invoked when the initialization is complete
 dependencies: a user provided implementation of Janus library dependencies
 
-`Janus.init({
-   debug: true,
-   callback: function() {
+   `Janus.init({
+    debug: true,
+    callback: function() {
            // Done!
    });`
 
