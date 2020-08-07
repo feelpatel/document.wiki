@@ -257,17 +257,18 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 6. create Publisher
 
 	once, plugin attach success then publishers are those participant handles that are able to publish media in the room, and as such become feeds that you can subscribe to.
+
 	`success: function(handle) {
-	sfu = handle
-	sfu.send({
-	message: {
-	"request": "join",
-	"room": room,
-	"ptype": "publisher",
-	"id" : publisherId,
-	"display":"newRoom"
-	}
-	});
+	 sfu = handle
+	  sfu.send({
+	   message: {
+	    "request": "join",
+	    "room": room,
+	    "ptype": "publisher",
+	    "id" : publisherId,
+	    "display":"newRoom"
+	   }
+	  });
 	}`
 
 7. Create Offer 
