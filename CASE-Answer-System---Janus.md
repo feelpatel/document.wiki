@@ -133,169 +133,199 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 ***
 # Janus JavaScript API
 
-1) Add Janus Library
+
+1. Add Janus Library
  
-Using janus.js
-As a first step, you should include the Janus library in your project. Depending on your needs you can either use janus.js or one of the generated JavaScript module variants of it.
+	Using janus.js
+	As a first step, you should include the Janus library in your project. Depending on your needs you can either use janus.js or one of the generated JavaScript module variants of it.
 
-`<script type="text/javascript" src="janus.js" ></script>`
+	`<script type="text/javascript" src="janus.js" ></script>`
 
-2) Init Janus object
+2. Init Janus object
 
-The core of the JavaScript API is the Janus object. This object needs to be initialized the first time it is used in a page. This can be done using the static init method of the object, which accepts the following options:
+	The core of the JavaScript API is the Janus object. This object needs to be initialized the first time it is used in a page. This can be done using the static init method of the object, which accepts the following options:
 
-debug: whether debug should be enabled on the JavaScript console, and what levels
-true or "all": all debuggers enabled (Janus.trace, Janus.debug, Janus.log, Janus.warn, Janus.error)
-array (e.g., ["trace", "warn"]): only enable selected debuggers (allowed tokens: trace, debug, log, warn, error)
-false: disable all debuggers
-callback: a user provided function that is invoked when the initialization is complete
-dependencies: a user provided implementation of Janus library dependencies
+	debug: whether debug should be enabled on the JavaScript console, and what levels
+	true or "all": all debuggers enabled (Janus.trace, Janus.debug, Janus.log, Janus.warn, Janus.error)
+	array (e.g., ["trace", "warn"]): only enable selected debuggers (allowed tokens: trace, debug, log, warn, error)
+	false: disable all debuggers
+	callback: a user provided function that is invoked when the initialization is complete
+	dependencies: a user provided implementation of Janus library dependencies
 
-   `Janus.init({
-    debug: true,
-    callback: function() {
-           // Done!
+   `Janus.init({ 
+   debug: true, 
+   callback: function() {
+   // Done!
    });`
 
-3) create Session
+3. create Session
  
-Once the library has been initialized, you can start creating sessions.
-Creating a session is quite easy. You just need to use the new constructor to create a new Janus object that will handle your interaction with the server. Considering the dynamic and asynchronous nature of Janus sessions (events may occur at any time), there are several properties and callbacks you can configure when creating a session:
+	Once the library has been initialized, you can start creating sessions.
+	Creating a session is quite easy. You just need to use the new constructor to create a new Janus object that will handle your interaction with the server. Considering the dynamic and asynchronous nature of Janus sessions (events may occur at any time), there are several properties and callbacks you can configure when creating a session:
 
-server: the address of the server as a specific address (e.g., http://yourserver:8088/janus to use the plain HTTP API or ws://yourserver:8188/ for WebSockets) or as an array of addresses to try sequentially to allow automatic for fallback/failover during setup;
-iceServers: a list of STUN/TURN servers to use (a default STUN server will be used if you skip this property);
-ipv6: whether IPv6 candidates should be gathered or not;
-withCredentials: whether the withCredentials property of XHR requests should be enabled or not (false by default, and only valid when using HTTP as a transport, ignored for WebSockets);
-max_poll_events: the number of events that should be returned when polling; the default is 1 (polling returns an object), passing a higher number will have the backend return an array of objects instead (again, only valid for HTTP usage as this is strictly related to long polling, ignored for WebSockets);
-destroyOnUnload: whether we should destroy automatically try and destroy this session via Janus API when onbeforeunload is called (true by default);
-token , apisecret: optional parameters only needed in case you're Authenticating the Janus API ;
-a set of callbacks to be notified about events, namely:
-success: the session was successfully created and is ready to be used;
-error: the session was NOT successfully created;
-destroyed: the session was destroyed and can't be used any more.
+	server: the address of the server as a specific address (e.g., http://yourserver:8088/janus to use the plain HTTP API or ws://yourserver:8188/ for WebSockets) or as an array of addresses to try sequentially to allow automatic for fallback/failover during setup;
+	iceServers: a list of STUN/TURN servers to use (a default STUN server will be used if you skip this property);
+	ipv6: whether IPv6 candidates should be gathered or not;
+	withCredentials: whether the withCredentials property of XHR requests should be enabled or not (false by default, and only valid when using HTTP as a transport, ignored for WebSockets);
+	max_poll_events: the number of events that should be returned when polling; the default is 1 (polling returns an object), passing a higher number will have the backend return an array of objects instead (again, only valid for HTTP usage as this is strictly related to long polling, ignored for WebSockets);
+	destroyOnUnload: whether we should destroy automatically try and destroy this session via Janus API when onbeforeunload is called (true by default);
+	token , apisecret: optional parameters only needed in case you're Authenticating the Janus API ;
+	a set of callbacks to be notified about events, namely:
+	success: the session was successfully created and is ready to be used;
+	error: the session was NOT successfully created;
+	destroyed: the session was destroyed and can't be used any more.
 
-`janus = new Janus({
-		server: 'wss://yourserver:8088/janus',
-		iceServers: [
-			{
-				url: your trun stun,
-				username: "username",
-				credential: "password"
-			}
-		],
-                success: function() {
-                        // Done! attach to plugin XYZ
-                },
-                error: function(cause) {
-                        // Error, can't go on...
-                },
-	});`
-
-
-4) Attach 
-
-Once created, this object represents your session with the server. you can interact with a Janus object in several different ways.
-The most important property is obviously the attach() method, as it's what will allow you to exploit the features of a plugin to manipulate the media sent and/or received by a PeerConnection in your web page.
-
-plugin: the unique package name of the plugin (e.g., janus.plugin.echotest ) we are use janus.plugin.videoroom
-opaqueId: an optional opaque string meaningful to your application
-success: the handle was successfully created and is ready to be used;
-error: the handle was NOT successfully created;
-webrtcState: this callback is triggered with a true value when the PeerConnection associated to a handle becomes active (so ICE, DTLS and everything else succeeded) from the Janus perspective, while false is triggered when the PeerConnection goes down instead; useful to figure out when WebRTC is actually up and running between you and Janus (e.g., to notify a user they're actually now active in a conference); notice that in case of false a reason string may be present as an optional parameter;
-iceState: this callback is triggered when the ICE state for the PeerConnection associated to the handle changes: the argument of the callback is the new state as a string (e.g., "connected" or "failed");
-mediaState: this callback is triggered when Janus starts or stops receiving your media: for instance, a mediaState with type=audio and on=true means Janus started receiving your audio stream (or started getting them again after a pause of more than a second); a mediaState with type=video and on=false means Janus hasn't received any video from you in the last second, after a start was detected before; useful to figure out when Janus actually started handling your media, or to detect problems on the media path (e.g., media never started, or stopped at some time);
-onmessage: a message/event has been received from the plugin;
-onlocalstream: a local MediaStream is available and ready to be displayed;
-onremotestream: a remote MediaStream is available and ready to be displayed;
-
-`janus.attach({
-		plugin: "janus.plugin.videoroom",
-		opaqueId: "callbox-" + Janus.randomString(12),
-		success: function(handle) {
-			 // Plugin attached! 'pluginHandle' is our handle
-    	        },
-		error: function(cause) {
-                        // Couldn't attach to the plugin
-                },		
-		webrtcState: function(state) {
-		   //notify true when user activate other wise false
-		},
-		iceState: function(state) {
-		    //ICE state for the PeerConnection associated to the handle changes
-		},
-		mediaState: function(medium, on) {
-		    
-		},		
-		onmessage: function(msg, jsep) {
-		    // We got a message/event (msg) from the plugin                    
-		},
-		onlocalstream: function(stream) {
-		    // We have a local stream (getUserMedia worked!) to display						
-		},
-		onremotestream: function(stream) {
-		    // We have a remote stream (working PeerConnection!) to display
-		},
-		oncleanup: function() {
-
-		},
-	});	`
-
-5) create Publisher
-
-once, plugin attach success then publishers are those participant handles that are able to publish media in the room, and as such become feeds that you can subscribe to.
-`success: function(handle) {
-			sfu = handle
-			sfu.send({
-			message: {
-					"request": "join",
-					"room": room,
-					"ptype": "publisher",
-					"id" : publisherId,
-					"display":"newRoom"
+	`janus = new Janus({
+			server: 'wss://yourserver:8088/janus',
+			iceServers: [
+				{
+					url: your_trun_stun,
+					username: "username",
+					credential: "password"
 				}
-			});
-    	},`
+			],
+	                success: function() {
+	                        // Done! attach to plugin XYZ
+	                },
+	                error: function(cause) {
+	                        // Error, can't go on...
+	                },
+		});`
 
-6) Create Offer 
-A successful join will result in a joined event we create an offer 
-The createOffer() method of the RTCPeerConnection interface initiates the creation of an SDP offer for the purpose of starting a new WebRTC connection to a remote peer. The SDP offer includes information about any MediaStreamTracks already attached to the WebRTC session, codec, and options supported by the browser, for the purpose of being sent over the signaling channel to a potential peer to request a connection or to update the configuration of an existing connection.
 
-`
-					sfu.createOffer(	
-					{
-						iceRestart: true,
-						media: { audioRecv: false, videoRecv: false, audioSend: true, videoSend: true },
-						success: function(jsep) {
-							var publish = { "request": "configure", "audio": true, "video": true};			
-							sfu.send({"message": publish, "jsep":jsep});
-							
-						},
-						error: janusError
-					});	`  
+4. Attach 
 
-7) Configure publisher 
-configure can be used to modify some of the participation settings 
-audiocodec = default=opus 
-videocodec = default=vp8
+	Once created, this object represents your session with the server. you can interact with a Janus object in several different ways.
+	The most important property is obviously the attach() method, as it's what will allow you to exploit the features of a plugin to manipulate the media sent and/or received by a PeerConnection in your web page.
 
-`var publish = { "request": "configure", "audio": true, "video": true};			
-  sfu.send({"message": publish, "jsep":jsep});`
+	plugin: the unique package name of the plugin (e.g., janus.plugin.echotest ) we are use janus.plugin.videoroom
+	opaqueId: an optional opaque string meaningful to your application
+	success: the handle was successfully created and is ready to be used;
+	error: the handle was NOT successfully created;
+	webrtcState: this callback is triggered with a true value when the PeerConnection associated to a handle becomes active (so ICE, DTLS and everything else succeeded) from the Janus perspective, while false is triggered when the PeerConnection goes down instead; useful to figure out when WebRTC is actually up and running between you and Janus (e.g., to notify a user they're actually now active in a conference); notice that in case of false a reason string may be present as an optional parameter;
+	iceState: this callback is triggered when the ICE state for the PeerConnection associated to the handle changes: the argument of the callback is the new state as a string (e.g., "connected" or "failed");
+	mediaState: this callback is triggered when Janus starts or stops receiving your media: for instance, a mediaState with type=audio and on=true means Janus started receiving your audio stream (or started getting them again after a pause of more than a second); a mediaState with type=video and on=false means Janus hasn't received any video from you in the last second, after a start was detected before; useful to figure out when Janus actually started handling your media, or to detect problems on the media path (e.g., media never started, or stopped at some time);
+	onmessage: a message/event has been received from the plugin;
+	onlocalstream: a local MediaStream is available and ready to be displayed;
+	onremotestream: a remote MediaStream is available and ready to be displayed;
 
-8) create Room 
-when call box create we are create room for that box 
-create can be used to create a new video room, and has to be formatted as follows:
+	`             janus.attach({
+			plugin: "janus.plugin.videoroom",
+			opaqueId: "callbox-" + Janus.randomString(12),
+			success: function(handle) {
+				 // Plugin attached! 'pluginHandle' is our handle
+	    	        },
+			error: function(cause) {
+	                        // Couldn't attach to the plugin
+	                },		
+			webrtcState: function(state) {
+			   //notify true when user activate other wise false
+			},
+			iceState: function(state) {
+			    //ICE state for the PeerConnection associated to the handle changes
+			},
+			mediaState: function(medium, on) {
+			    // media change event
+			},		
+			onmessage: function(msg, jsep) {
+			    // We got a message/event (msg) from the plugin                    
+			},
+			onlocalstream: function(stream) {
+			    // We have a local stream (getUserMedia worked!) to display						
+			},
+			onremotestream: function(stream) {
+			    // We have a remote stream (working PeerConnection!) to display
+			}
+		});`
 
-`{
-        "request" : "create",
-        "room" : <unique numeric ID, optional, chosen by plugin if missing>,
-        "permanent" : <true|false, whether the room should be saved in the config file, default=false>,
-        "description" : "<pretty name of the room, optional>",
-        "secret" : "<password required to edit/destroy the room, optional>",
-        "pin" : "<password required to join the room, optional>",
-        "is_private" : <true|false, whether the room should appear in a list request>,
-        "allowed" : [ array of string tokens users can use to join this room, optional],
-}`
+5.  create Room 
 
-9) unpublish and leave room
+	when publisher create call box  we are send request to janus create room for that call box .
+	create can be used to create a new video room, and has to be formatted as follows:
 
-10) 
+	`{
+	        "request" : "create",
+	        "room" : <unique numeric ID, optional, chosen by plugin if missing>,
+	        "permanent" : <true|false, whether the room should be saved in the config file, default=false>,
+	        "description" : "<pretty name of the room, optional>",
+	        "secret" : "<password required to edit/destroy the room, optional>",
+	        "pin" : "<password required to join the room, optional>",
+	        "is_private" : <true|false, whether the room should appear in a list request>,
+	        "allowed" : [ array of string tokens users can use to join this room, optional],
+	}`
+
+6. create Publisher
+
+	once, plugin attach success then publishers are those participant handles that are able to publish media in the room, and as such become feeds that you can subscribe to.
+	`success: function(handle) {
+	sfu = handle
+	sfu.send({
+	message: {
+	"request": "join",
+	"room": room,
+	"ptype": "publisher",
+	"id" : publisherId,
+	"display":"newRoom"
+	}
+	});
+	}`
+
+7. Create Offer 
+	The createOffer() method of the PeerConnection interface initiates the creation of an SDP offer for the purpose of starting a new WebRTC connection to a remote peer. The SDP offer includes information about any MediaStreamTracks already attached to the WebRTC session, codec, and options supported by the browser, for the purpose of being sent over the signaling channel to a potential peer to request a connection or to update the configuration of an existing connection.
+
+	`                                       sfu.createOffer(	
+						{
+							iceRestart: true,
+							media: { audioRecv: false, videoRecv: false, audioSend: true, videoSend: true },
+							success: function(jsep) {
+								var publish = { "request": "configure", "audio": true, "video": true};			
+								sfu.send({"message": publish, "jsep":jsep});
+							},
+							error: janusError
+						});	`  
+
+8. Configure publisher 
+
+	configure can be used to modify some of the participation settings 
+	audiocodec = default=opus 
+	videocodec = default=vp8
+
+	`var publish = { "request": "configure", "audio": true, "video": true};
+	 sfu.send({"message": publish, "jsep":jsep});`
+
+9.  join subscriber
+ 
+	in a VideoRoom, subscribers are NOT participants, but simply handles that will be used exclusively to receive media from a specific publisher in the room.
+
+	 `var  listen = { "request":  "join", "room":  room, "ptype":  "subscriber", "feed":  publisherId };
+	remoteFeed.send({"message":  listen});`
+
+10. create Answer 
+
+	The createAnswer() method on the PeerConnection interface creates an SDP answer to an offer received from a remote peer during the offer/answer negotiation of a WebRTC connection.
+	
+     `remoteFeed.createAnswer( {
+    	    jsep:  jsep,
+    	    media: { audioSend:  false, videoSend:  false },
+    	    success:  function(jsep) {
+    		    var  body = { "request":  "start", "room":  room };
+    		    remoteFeed.send({"message":  body, "jsep":  jsep});
+    	    },
+        error:  janusError
+        });`
+
+11. start 
+
+      start allows you to start receiving media from a publisher.
+
+      ` var  body = { "request":  "start", "room":  room };
+      remoteFeed.send({"message":  body, "jsep":  jsep});`
+      
+12. unpublish and leave
+
+	unpublish can be used to stop sending media to broadcast to the other participants and leave allows you to leave a video room.
+			
+	`var unPublish = { "request": "unpublish"};
+	var leave = { "request": "leave"};
+	sfu.send({"message": unPublish});
+	sfu.send({"message": leave});`
