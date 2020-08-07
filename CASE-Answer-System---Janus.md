@@ -247,7 +247,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 	        "request" : "create",
 	        "room" : system_random_id_of_call_box,
 	        "permanent" : false,
-	        "description" : "description of channel name",
+	        "description" : "channel name of call box",
 	        "pin" : system_random_id,
 	        "is_private" : false
 	}`
@@ -286,7 +286,9 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 8. Configure publisher 
 
 	configure can be used to modify some of the participation settings 
+
 	audiocodec = default=opus 
+
 	videocodec = default=vp8
 
 	`var publish = { "request": "configure", "audio": true, "video": true};
