@@ -198,15 +198,24 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 	Once created, this object represents your session with the server. you can interact with a Janus object in several different ways.
 	The most important property is obviously the attach() method, as it's what will allow you to exploit the features of a plugin to manipulate the media sent and/or received by a PeerConnection in your web page.
 
-	plugin: the unique package name of the plugin (e.g., janus.plugin.echotest ) we are use janus.plugin.videoroom
-	opaqueId: an optional opaque string meaningful to your application
+	plugin: we are use janus.plugin.videoroom
+
+	opaqueId: an optional opaque string meaningful to your application (callboxs)
+
 	success: the handle was successfully created and is ready to be used;
+
 	error: the handle was NOT successfully created;
+
 	webrtcState: this callback is triggered with a true value when the PeerConnection associated to a handle becomes active (so ICE, DTLS and everything else succeeded) from the Janus perspective, while false is triggered when the PeerConnection goes down instead; useful to figure out when WebRTC is actually up and running between you and Janus (e.g., to notify a user they're actually now active in a conference); notice that in case of false a reason string may be present as an optional parameter;
+
 	iceState: this callback is triggered when the ICE state for the PeerConnection associated to the handle changes: the argument of the callback is the new state as a string (e.g., "connected" or "failed");
+
 	mediaState: this callback is triggered when Janus starts or stops receiving your media: for instance, a mediaState with type=audio and on=true means Janus started receiving your audio stream (or started getting them again after a pause of more than a second); a mediaState with type=video and on=false means Janus hasn't received any video from you in the last second, after a start was detected before; useful to figure out when Janus actually started handling your media, or to detect problems on the media path (e.g., media never started, or stopped at some time);
+
 	onmessage: a message/event has been received from the plugin;
+
 	onlocalstream: a local MediaStream is available and ready to be displayed;
+
 	onremotestream: a remote MediaStream is available and ready to be displayed;
 
 	`             janus.attach({
@@ -245,11 +254,17 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 
 	`{
 	        "request" : "create",
-	        "room" : system_random_id_of_call_box,
-	        "permanent" : false,
-	        "description" : "channel name of call box",
-	        "pin" : system_random_id,
-	        "is_private" : false
+		"room" : system_random_id_of_call_box,			
+		"description" : selectPublisherCallBox,
+		"pin" : system_random_id,
+		"record":false,
+		"lock_record":false,
+		"audiocodec":"opus",
+		"videocodec":"vp8",
+		"audio_level_average" :25,
+		"publishers":2,
+		"notify_joining":true,
+		"require_e2ee":true
 	}`
 
 6. create Publisher
@@ -286,10 +301,6 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 8. Configure publisher 
 
 	configure can be used to modify some of the participation settings 
-
-	audiocodec = default=opus 
-
-	videocodec = default=vp8
 
 	`var publish = { "request": "configure", "audio": true, "video": true};
 	 sfu.send({"message": publish, "jsep":jsep});`
