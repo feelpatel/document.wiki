@@ -263,8 +263,7 @@ Janus supports recordings of WebRTC sessions out of the box, assuming plugins ta
 		"videocodec":"vp8",
 		"audio_level_average" :25,
 		"publishers":2,
-		"notify_joining":true,
-		"require_e2ee":true
+		"notify_joining":true
 	}`
 
 6. create Publisher
